@@ -230,6 +230,7 @@
     env.gain.exponentialRampToValueAtTime(.0008, now + decay);
     oscs.forEach(o => o.stop(now + decay + .05));
     voices[m] = { env, oscs };
+    if (take && !playing) take.push([performance.now() - takeStart, m, 1]);
     keyEls[m].classList.add('down');
     noteName.textContent = `${label(m)} · ${f.toFixed(1)} Hz`;
     startScope();
@@ -242,8 +243,42 @@
     v.env.gain.exponentialRampToValueAtTime(.0008, now + .35);   // the damper comes down
     v.oscs.forEach(o => { try { o.stop(now + .4); } catch (e) {} });
     delete voices[m];
+    if (take && !playing) take.push([performance.now() - takeStart, m, 0]);
     keyEls[m].classList.remove('down');
   };
+
+  // Record a melody and play it back
+  let take = null, takeStart = 0, playing = false, lastTake = [], recTimer;
+  const recBtn = $('[data-rec]'), playBtn = $('[data-play]'), recStatus = $('.rec__status');
+  const stopRec = () => {
+    clearTimeout(recTimer);
+    lastTake = take || []; take = null;
+    recBtn.textContent = '● Record'; recBtn.classList.remove('on');
+    const n = lastTake.filter(e => e[2]).length;
+    playBtn.disabled = n === 0;
+    recStatus.textContent = n ? `Got it, ${n} note${n > 1 ? 's' : ''}. Hit play.` : 'Nothing recorded. Try again?';
+  };
+  recBtn.addEventListener('click', () => {
+    if (take) return stopRec();
+    ensureAudio();
+    take = []; takeStart = performance.now();
+    recBtn.textContent = '■ Stop'; recBtn.classList.add('on');
+    recStatus.textContent = 'Recording… play something.';
+    recTimer = setTimeout(stopRec, 30000);
+  });
+  playBtn.addEventListener('click', () => {
+    if (playing || !lastTake.length) return;
+    ensureAudio(); playing = true; recBtn.disabled = playBtn.disabled = true;
+    recStatus.textContent = 'Playing it back…';
+    const t0 = lastTake[0][0];
+    lastTake.forEach(([t, m, on]) => setTimeout(() => (on ? noteOn(m) : noteOff(m)), t - t0));
+    const end = lastTake[lastTake.length - 1][0] - t0 + 400;
+    setTimeout(() => {
+      Object.keys(voices).forEach(m => noteOff(+m));
+      playing = false; recBtn.disabled = playBtn.disabled = false;
+      recStatus.textContent = 'Want to hear it again, or record a new one?';
+    }, end);
+  });
 
   // Pointer: press, glide across keys, release
   let pointerDown = false, current = null;

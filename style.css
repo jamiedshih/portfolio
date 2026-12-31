@@ -615,3 +615,16 @@ details p { padding: 0 1.4rem 1.3rem; color: var(--muted); }
   .polaroid, .path, .resume__preview { transition: none; }
   .card:hover .card__media--layout .poly rect { animation: none; }
 }
+
+/* Record / play back */
+
+.rec { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.rec__btn {
+  font: 500 .85rem var(--sans); color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: .5em 1em; cursor: pointer; min-height: 40px;
+}
+.rec__btn:hover:not(:disabled) { border-color: var(--accent); }
+.rec__btn:disabled { opacity: .45; cursor: default; }
+.rec__btn.on { background: #c8374a; border-color: #c8374a; color: #fff; animation: recpulse 1.2s ease-in-out infinite; }
+@keyframes recpulse { 50% { opacity: .7; } }
+.rec__status { font-size: .82rem; color: var(--muted); }
