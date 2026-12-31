@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121118">
   <title>Jamie Shih · Electrical Engineering</title>
-  <meta name="description" content="Jamie Shih — Electrical Engineering student at UC Santa Barbara working on digital VLSI, signal processing, and cleanroom fabrication.">
+  <meta name="description" content="Jamie Shih — Electrical Engineering student at UC Santa Barbara working on digital VLSI, cleanroom fabrication, and audio. Pianist and Music minor.">
   <meta property="og:title" content="Jamie Shih · Electrical Engineering">
-  <meta property="og:description" content="EE @ UCSB · Digital VLSI, signal processing, cleanroom fabrication.">
+  <meta property="og:description" content="EE @ UCSB · Digital VLSI, cleanroom fabrication, audio DSP · Pianist.">
   <meta property="og:image" content="images/jamie.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c4ccf'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
     // Apply saved theme before paint to avoid a flash
@@ -33,41 +33,65 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="#music">Music</a>
+        <a href="#resume">Résumé</a>
         <a href="#contact">Contact</a>
-        <a href="resume.pdf" class="btn btn--small" target="_blank" rel="noopener">Résumé</a>
         <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
       </nav>
     </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
   </header>
 
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero wrap">
-      <div class="hero__text">
-        <p class="eyebrow">Electrical Engineering · UC Santa Barbara</p>
-        <h1>Hi, I'm Jamie. I build and study circuits, from the <em>cleanroom</em> to the <em>chip</em>.</h1>
-        <p class="lede">
-          I'm an EE student focused on <strong>digital VLSI</strong> and <strong>signal processing</strong>.
-          I work hands-on with fabrication equipment in UCSB's CNSI cleanroom, design digital
-          systems in Verilog on FPGAs, and help run a machine-learning research lab.
-        </p>
-        <div class="hero__cta">
-          <a href="#projects" class="btn">See my work</a>
-          <a href="resume.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Download résumé</a>
+    <section class="hero-wrap">
+      <canvas class="scope-bg" aria-hidden="true"></canvas>
+      <p class="scope-readout" aria-hidden="true">CH1 · <span data-f>1.00 kHz</span> · <span data-v>1.0 Vpp</span> <em>move your cursor</em></p>
+
+      <div class="hero wrap">
+        <div class="hero__text">
+          <p class="eyebrow">Electrical Engineering · UC Santa Barbara</p>
+          <h1>Hi, I'm Jamie. I build and study circuits, from the <em>cleanroom</em> to the <em>chip</em>, and I play a lot of <em>Chopin</em>.</h1>
+          <p class="lede">
+            I'm a third-year EE student who loves hardware, from <strong>chip design</strong> to <strong>signals, RF, and wireless</strong>.
+            I run deposition tools in UCSB's Quantum Structures cleanroom, design CMOS circuits in Cadence Virtuoso,
+            build digital systems on FPGAs, and I've been playing piano since I was seven.
+          </p>
+
+          <p class="paths__label">Where do you want to start?</p>
+          <div class="paths">
+            <a href="#resume" class="path"><span class="path__icon" aria-hidden="true">📄</span>I'm recruiting<small>Résumé &amp; experience</small></a>
+            <a href="#projects" class="path" data-goto-filter="chip"><span class="path__icon" aria-hidden="true">🔬</span>Show me chips<small>VLSI &amp; fab work</small></a>
+            <a href="#music" class="path"><span class="path__icon" aria-hidden="true">🎹</span>Play the piano<small>Music &amp; Chopin</small></a>
+          </div>
+
+          <ul class="hero__meta">
+            <li><span class="dot dot--live"></span>Seeking Summer 2027 internships</li>
+            <li>B.S. EE, Minor in Music · June 2028</li>
+          </ul>
         </div>
-        <ul class="hero__meta">
-          <li><span class="dot dot--live"></span>Seeking Summer 2027 internships</li>
-          <li>B.S. EE, Minor in Music · June 2028</li>
-        </ul>
+
+        <!-- Photo stack: click (or press the button) to shuffle. Add a photo by copying a <figure class="polaroid">. -->
+        <div class="stack" aria-label="Photos of Jamie">
+          <figure class="polaroid">
+            <img src="images/jamie.jpg" alt="Portrait of Jamie Shih smiling" width="883" height="1200">
+            <figcaption>hi, that's me 👋</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="images/jamie-bench.jpg" alt="Jamie at a lab bench typing on a laptop next to a function generator, power supply and breadboard" width="1585" height="1600" loading="lazy">
+            <figcaption>bench day, ECE lab</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="images/qsf-cleanroom.jpg" alt="Four people in cleanroom bunny suits loading a wafer into a tool under yellow lithography lighting" width="1600" height="1200" loading="lazy">
+            <figcaption>suited up in the QSF cleanroom</figcaption>
+          </figure>
+          <button class="stack__btn" type="button">Shuffle photos ↻</button>
+        </div>
       </div>
-      <figure class="hero__photo">
-        <img src="images/jamie.jpg" alt="Portrait of Jamie Shih" width="883" height="1200">
-      </figure>
     </section>
 
     <!-- ============ ABOUT ============ -->
@@ -79,20 +103,30 @@
       <div class="about">
         <div class="about__body">
           <p>
-            I'm a third-year Electrical Engineering student at UCSB with a minor in Music.
-            I like working at every level of hardware. Most of my time goes to the
-            <strong>CNSI Quantum Structures cleanroom</strong>, where I keep deposition, vacuum,
-            and gas-delivery systems running, and the <strong>Geometric Intelligence Lab</strong>,
-            where I'm lab manager. I also help with undergraduate research in circuits and music cognition.
+            I'm a third-year Electrical Engineering student at UCSB with a minor in Music, and I like
+            working at every level of hardware. Most weeks I'm in the <strong>CNSI Quantum Structures
+            cleanroom</strong>, running and maintaining an ECR PECVD deposition system, or managing servers and
+            AI workflows as lab manager of the <strong>Geometric Intelligence Lab</strong>.
           </p>
           <p>
-            I'm aiming for a career in digital VLSI and signal processing / wireless communications,
-            and I'm open to any EE internship where I can learn from people who ship real hardware.
+            In class I've gone from logic gates to transistor-level design: standard cells, flip-flops, and a
+            16-bit adder in a 7 nm PDK. Chip design is my home base, but I'm deliberately keeping my options open.
+            I'm also drawn to <strong>signals and RF</strong> (wireless communications and RF sensing),
+            <strong>quantum hardware</strong>, and anything where <strong>engineering meets music</strong>,
+            like audio DSP and music technology.
+          </p>
+          <p>
+            Basically, if it's hardware and there's something new to learn, I'm interested. I'd love an internship
+            where I can learn from people who build real systems.
+          </p>
+          <p>
+            Outside of engineering, I'm usually at a piano, programming a light show, or cutting a video edit to music.
           </p>
         </div>
         <dl class="facts">
-          <div><dt>Focus</dt><dd>Digital VLSI · DSP · Wireless comms</dd></div>
+          <div><dt>Interests</dt><dd>Chip design · Signals &amp; RF · Quantum hardware · Music tech</dd></div>
           <div><dt>Currently</dt><dd>CNSI cleanroom + research labs</dd></div>
+          <div><dt>Instrument</dt><dd>Piano, since age 7</dd></div>
           <div><dt>Location</dt><dd>Santa Barbara / Goleta, CA</dd></div>
           <div><dt>Work authorization</dt><dd>U.S. citizen</dd></div>
         </dl>
@@ -107,18 +141,22 @@
       </div>
 
       <ol class="timeline">
-        <li class="job">
+        <li class="job job--photo">
           <div class="job__when">Jul 2026 – Present</div>
           <div class="job__body">
-            <h3>Cleanroom Assistant <span>· CNSI Quantum Structures Cleanroom, UCSB</span></h3>
+            <h3>Cleanroom Assistant <span>· CNSI Quantum Structures Cleanroom (QSF), UCSB</span></h3>
             <ul>
-              <li>Support daily operations of an ISO-class cleanroom used by university and industry researchers.</li>
-              <li>Troubleshoot and maintain vacuum, chiller, and gas-delivery systems; perform leak testing.</li>
-              <li>Program and calibrate tools, including thin-film deposition systems.</li>
-              <li>Follow and enforce hazardous gas and chemical safety procedures.</li>
+              <li>Operate and maintain an electron cyclotron resonance (ECR) PECVD system for thin-film deposition.</li>
+              <li>Troubleshoot vacuum, chiller, and gas-delivery subsystems to reduce tool downtime.</li>
+              <li>Measure film thickness and step height with a Dektak profilometer to calibrate deposition rates.</li>
+              <li>Perform leak testing and equipment calibration; follow safety and contamination-control protocols.</li>
             </ul>
-            <p class="tags"><span>Vacuum systems</span><span>Deposition</span><span>Leak testing</span><span>Fab safety</span></p>
+            <p class="tags"><span>ECR PECVD</span><span>Profilometry</span><span>Vacuum systems</span><span>Leak testing</span></p>
           </div>
+          <!-- To swap in a photo of just you later, replace images/qsf-cleanroom.jpg (keep the name) -->
+          <button class="job__photo" type="button" data-lightbox="images/qsf-cleanroom.jpg" data-caption="Inside the QSF cleanroom under yellow lithography light">
+            <img src="images/qsf-cleanroom.jpg" alt="Researchers in cleanroom suits loading a wafer into a tool in the QSF cleanroom" width="1600" height="1200" loading="lazy">
+          </button>
         </li>
 
         <li class="job">
@@ -126,23 +164,25 @@
           <div class="job__body">
             <h3>Lab Manager <span>· Geometric Intelligence Lab, Prof. Nina Miolane</span></h3>
             <ul>
-              <li>Develop agentic AI workflows and Claude skills to support research automation and computational experiments.</li>
-              <li>Coordinate server updates and software maintenance to sustain research infrastructure and experiment uptime.</li>
+              <li>Maintain the lab's Linux compute servers, coordinating updates and software maintenance for experiment uptime.</li>
+              <li>Build agentic AI workflows and Claude skills that automate research tasks and computational experiments.</li>
             </ul>
-            <p class="tags"><span>Agentic AI</span><span>Research automation</span><span>Server infrastructure</span></p>
+            <p class="tags"><span>Linux</span><span>Agentic AI</span><span>Research automation</span></p>
           </div>
         </li>
 
         <li class="job">
           <div class="job__when">Sep 2026 – Present</div>
           <div class="job__body">
-            <h3>Research Assistant <span>· Music Cognition Lab, UCSB</span></h3>
+            <h3>Research Assistant <span>· Music Cognition Lab, Dr. Janet Bourne</span></h3>
             <ul>
-              <li>Support behavioral and corpus studies on how people perceive music and audio.</li>
+              <li>Study music perception, categorization, and cross-modal associations through behavioral and corpus research.</li>
+              <li>Analyze behavioral and corpus data in R using quantitative methods.</li>
             </ul>
-            <p class="tags"><span>Audio</span><span>Perception</span><span>R</span></p>
+            <p class="tags"><span>R</span><span>Perception</span><span>Corpus studies</span></p>
           </div>
         </li>
+
         <li class="job">
           <div class="job__when">Jun 2026 – Present</div>
           <div class="job__body">
@@ -161,66 +201,125 @@
       <div class="section__head">
         <p class="eyebrow">03 · Projects</p>
         <h2>Selected work</h2>
-        <p class="section__sub">Hardware I've designed, built, and tested, plus a few creative projects. Code lives on <a href="https://github.com/jamiedshih" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p class="section__sub">From transistor-level layouts to a light show on a garage door. Filter by what you're curious about; click a photo to see it bigger. Code lives on <a href="https://github.com/jamiedshih" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="filter__n"></span></button>
+        <button type="button" class="filter" data-filter="chip" aria-pressed="false">Chip design <span class="filter__n"></span></button>
+        <button type="button" class="filter" data-filter="digital" aria-pressed="false">FPGA &amp; embedded <span class="filter__n"></span></button>
+        <button type="button" class="filter" data-filter="audio" aria-pressed="false">Audio &amp; music <span class="filter__n"></span></button>
+        <button type="button" class="filter" data-filter="creative" aria-pressed="false">Lights &amp; creative <span class="filter__n"></span></button>
       </div>
 
       <div class="projects">
-        <!-- Project card: to add a photo, replace the <svg> inside .card__media with
-             <img src="images/your-photo.jpg" alt="description"> -->
-        <article class="card card--feature">
-          <div class="card__media card__media--wave" aria-hidden="true">
-            <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+        <!-- Each card's data-tags decide which filters show it. -->
+
+        <article class="card card--feature" data-tags="chip">
+          <div class="card__media card__media--adder" aria-hidden="true">
+            <svg viewBox="0 0 400 226" preserveAspectRatio="xMidYMid meet">
               <g class="wave">
-                <text x="12" y="30">clk</text>
-                <path d="M60 40 h20 v-20 h20 v20 h20 v-20 h20 v20 h20 v-20 h20 v20 h20 v-20 h20 v20 h20 v-20 h20 v20 h20 v-20 h20 v20 h20 v-20 h20 v20"/>
-                <text x="12" y="80">state</text>
-                <path d="M60 70 h70 l6 10 l-6 10 h-70 M136 70 h120 l6 10 l-6 10 h-120 M262 70 h70 l6 10 l-6 10 h-70"/>
-                <text x="80" y="84" class="lbl">GREEN</text><text x="172" y="84" class="lbl">YELLOW</text><text x="282" y="84" class="lbl">RED</text>
-                <text x="12" y="130">go</text>
-                <path class="hi" d="M60 140 v-20 h76 v20 h204"/>
+                <text x="10" y="44">b0</text>
+                <path d="M50 50 h40 v-20 h290"/>
+                <text x="10" y="94">S0</text>
+                <path d="M50 80 h70 l6 20 h254"/>
+                <text x="10" y="144">Cout</text>
+                <path d="M50 150 h150 l6 -20 h174"/>
+                <text x="10" y="194">S15</text>
+                <path class="hi" d="M50 180 h170 l6 20 h154"/>
+                <path class="meas" d="M90 212 H223 M90 207 v10 M223 207 v10"/>
+                <text x="232" y="216" class="lbl">121.3 ps</text>
               </g>
             </svg>
           </div>
           <div class="card__body">
-            <p class="card__kicker">Digital design · FPGA</p>
-            <h3>Traffic-Light Controller</h3>
-            <p>A synchronous traffic-light controller in Verilog, implemented on an FPGA. I designed it as a finite-state machine, compared Mealy and Moore versions, and wrote testbenches to check every state transition and timing condition in simulation before running it on the board.</p>
-            <p class="tags"><span>Verilog</span><span>FSMs</span><span>Testbenches</span><span>FPGA</span></p>
-            <!-- <a class="card__link" href="https://github.com/jamiedshih/REPO">View code →</a> -->
+            <p class="card__kicker">VLSI · ASAP7 7 nm · Dec 2026</p>
+            <h3>16-bit Carry-Select Adder</h3>
+            <p>A transistor-level 16-bit adder in the ASAP7 7 nm PDK, built from 28-transistor mirror full adders in four 4-bit carry-select blocks, driving a 32× inverter load on every output. The worst-case path came in at <strong>121.3 ps</strong> against a 333 ps spec, and it still met spec at the slow (138.5 ps) and fast (108.6 ps) process corners.</p>
+            <div class="stats">
+              <div><b>121.3 ps</b><span>worst case, TT</span></div>
+              <div><b>64%</b><span>timing margin</span></div>
+              <div><b>3/3</b><span>corners pass</span></div>
+            </div>
+            <p class="tags"><span>Cadence Virtuoso</span><span>HSPICE</span><span>ASAP7</span><span>Carry-select</span></p>
           </div>
         </article>
 
-        <article class="card card--feature card--reverse">
-          <!-- To show a video here, replace the <svg> with:
-               <video src="videos/lightshow.mp4" poster="images/lightshow.jpg" autoplay muted loop playsinline></video> -->
-          <div class="card__media card__media--stage" aria-hidden="true">
+        <article class="card card--feature card--reverse" data-tags="chip">
+          <div class="card__media card__media--layout" aria-hidden="true">
             <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
-              <g class="beams">
-                <path class="b1" d="M60 0 L10 220 H130 Z"/>
-                <path class="b2" d="M160 0 L110 220 H230 Z"/>
-                <path class="b3" d="M250 0 L200 220 H320 Z"/>
-                <path class="b4" d="M345 0 L290 220 H400 Z"/>
+              <rect class="rail" x="0" y="14" width="400" height="18"/>
+              <rect class="rail" x="0" y="188" width="400" height="18"/>
+              <rect class="pdiff" x="40" y="48" width="320" height="44"/>
+              <rect class="ndiff" x="40" y="128" width="320" height="44"/>
+              <g class="poly">
+                <rect x="78" y="38" width="10" height="144"/><rect x="138" y="38" width="10" height="144"/>
+                <rect x="198" y="38" width="10" height="144"/><rect x="258" y="38" width="10" height="144"/>
+                <rect x="318" y="38" width="10" height="144"/>
               </g>
-              <g class="fixtures">
-                <rect x="45" y="0" width="30" height="12" rx="3"/><rect x="145" y="0" width="30" height="12" rx="3"/>
-                <rect x="235" y="0" width="30" height="12" rx="3"/><rect x="330" y="0" width="30" height="12" rx="3"/>
+              <g class="m1">
+                <rect x="50" y="32" width="12" height="40"/><rect x="110" y="62" width="12" height="96"/>
+                <rect x="170" y="62" width="12" height="96"/><rect x="230" y="148" width="12" height="40"/>
+                <rect x="290" y="62" width="12" height="96"/><rect x="342" y="62" width="12" height="96"/>
               </g>
-              <g class="dmx">
-                <text x="16" y="206">DMX 001–004</text>
-              </g>
+              <text x="44" y="27">VDD</text><text x="44" y="201">VSS</text>
             </svg>
           </div>
           <div class="card__body">
-            <p class="card__kicker">Lighting design · DMX</p>
+            <p class="card__kicker">VLSI · sky130 + ASAP7 · Fall 2026</p>
+            <h3>CMOS Standard Cells &amp; Flip-Flops</h3>
+            <p>Schematics and layouts of static CMOS cells (INV, NAND2, NOR2, MUX2, XOR) in sky130, passing DRC and LVS. Then a transmission-gate flip-flop in ASAP7, plus a clock-gated version that only clocks when the data changes. In simulation the gated flip-flop used about <strong>46% less total power</strong>, and I characterized the hold-time cost that came with it.</p>
+            <p class="tags"><span>Layout</span><span>DRC / LVS</span><span>sky130</span><span>ASAP7</span><span>Clock gating</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-tags="digital">
+          <button class="card__media card__media--photo" type="button" data-lightbox="images/trafficsync-fpga.jpg" data-caption="TrafficSync on the DigiLab FPGA board: DIP-switch inputs on the left, LED outputs on the right">
+            <img class="pos-mid" src="images/trafficsync-fpga.jpg" alt="DigiLab FPGA board on a breadboard wired to DIP switches, resistors and red LEDs" width="1434" height="1600" loading="lazy">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="card__body">
+            <p class="card__kicker">Digital design · FPGA · Spring 2026</p>
+            <h3>TrafficSync</h3>
+            <p>A synchronous traffic-light controller in Verilog on a DigiLab FPGA board, with DIP switches as sensor inputs and LEDs as the lights. I compared Mealy and Moore FSM versions and wrote testbenches to check every transition and timing condition before running it on hardware.</p>
+            <p class="tags"><span>Verilog</span><span>FSMs</span><span>Testbenches</span><span>FPGA</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-tags="audio">
+          <div class="card__media card__media--bode" aria-hidden="true">
+            <svg viewBox="0 0 400 180">
+              <path class="axis" d="M40 20 V150 H380"/>
+              <path class="curve lp" d="M40 60 H150 Q190 60 200 40 Q210 70 250 110 T380 150"/>
+              <path class="curve bp" d="M40 150 Q150 120 190 60 Q200 34 210 60 Q250 120 380 150"/>
+              <path class="curve hp" d="M40 150 Q150 110 190 70 Q200 40 210 60 H380"/>
+              <text x="46" y="170">20 Hz</text><text x="330" y="170">20 kHz</text>
+              <text x="300" y="52">HP</text><text x="290" y="110">LP</text><text x="214" y="32">BP</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <p class="card__kicker">Audio DSP · C++ · In progress</p>
+            <h3>RLC Filter Plugin</h3>
+            <p>Where my music and EE sides meet: a resonant filter plugin (VST3 / AU / standalone) modeled on a series RLC circuit, with low-pass, band-pass, high-pass, and notch taken across different components. 149 unit tests check it against the analog math, and CI builds it on Linux, macOS, and Windows. A custom UI with a live frequency-response plot is next.</p>
+            <p class="tags"><span>C++</span><span>JUCE</span><span>DSP</span><span>Unit tests</span><span>CI</span></p>
+          </div>
+        </article>
+
+        <article class="card card--feature" data-tags="creative">
+          <button class="card__media card__media--photo card__media--dark" type="button" data-lightbox="images/lights-on-greenmoor.jpg" data-caption="Lights on Greenmoor: a Halloween show with pixel props and a matrix across the garage door">
+            <img src="images/lights-on-greenmoor.jpg" alt="A house at night covered in synchronized pixel lights: spiders on the roof, a pumpkin tree, wings, and a video matrix on the garage door" width="1600" height="793" loading="lazy">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="card__body">
+            <p class="card__kicker">Lighting design · DMX · 2022 – 2025</p>
             <h3>Lights on Greenmoor</h3>
-            <!-- Check this description and add details: how many fixtures/channels, how long each show runs, how many shows. -->
-            <p>A light show I program and run using DMXIS software and DMX lighting fixtures. I build each look and sequence cue by cue, then time the lights to the music.</p>
-            <p class="tags"><span>DMXIS</span><span>DMX512</span><span>Lighting fixtures</span><span>Show programming</span></p>
+            <p>A public light show I helped build for four seasons. I wired, addressed, and installed DMX fixtures, ran the signal chain, and programmed cues in DMXIS timed to music, then ran the show live. I modeled the fixtures in 3D CAD first, so most looks were designed before anything went up on the house.</p>
+            <p class="tags"><span>DMX512</span><span>DMXIS</span><span>Wiring</span><span>3D CAD</span></p>
             <p class="card__links"><a class="card__link" href="https://www.facebook.com/p/Lights-on-Greenmoor-100088419817607/" target="_blank" rel="noopener">See the shows on Facebook ↗</a></p>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-tags="digital">
           <div class="card__media card__media--grid" aria-hidden="true">
             <svg viewBox="0 0 400 180">
               <g class="seg">
@@ -230,15 +329,14 @@
             </svg>
           </div>
           <div class="card__body">
-            <p class="card__kicker">Embedded · Hardware build</p>
-            <h3>Arduino Arcade Game</h3>
-            <p>A handheld game built from scratch: C++ firmware on an Arduino, a 7-segment score display, an addressable LED strip, hand-soldered wiring, and a 3D-printed enclosure.</p>
+            <p class="card__kicker">Embedded · Hardware build · 2025</p>
+            <h3>Arduino Lightspeed Game</h3>
+            <p>A reaction game built from scratch: custom C++ on an Arduino, a 7-segment score display, an LED strip, hand-soldered wiring, and 3D-printed buttons and enclosure.</p>
             <p class="tags"><span>C++</span><span>Arduino</span><span>Soldering</span><span>3D printing</span></p>
           </div>
         </article>
 
-
-        <article class="card">
+        <article class="card" data-tags="digital">
           <div class="card__media card__media--pcb" aria-hidden="true">
             <svg viewBox="0 0 400 180">
               <rect x="110" y="30" width="180" height="120" rx="8" class="board"/>
@@ -253,60 +351,152 @@
             <p class="tags"><span>KiCad</span><span>PCB design</span><span>Soldering</span></p>
           </div>
         </article>
+
+        <article class="card card--feature card--wide" data-tags="creative">
+          <div class="card__body">
+            <p class="card__kicker">Creative · Video</p>
+            <h3>Video Editing</h3>
+            <p>Music-driven edits where I tune speed ramps, transitions, effects, and audio until every cut lands on the beat. Previews are muted; click one to watch the full edit with sound.</p>
+            <p class="tags"><span>Speed ramping</span><span>Effects</span><span>Audio sync</span><span>Color</span></p>
+            <div class="reels">
+              <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
+                <video muted loop playsinline preload="none" poster="edit-guilty-as-sin.jpg" aria-label="Preview of my Guilty as Sin edit">
+                  <source src="edit-guilty-as-sin.mp4" type="video/mp4">
+                </video>
+                <span class="reel__cap"><strong>Guilty as Sin</strong><span>Star Wars</span></span>
+                <span class="reel__play">▶ Watch with sound</span>
+              </a>
+              <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
+                <video muted loop playsinline preload="none" poster="edit-no-surprises.jpg" aria-label="Preview of my No Surprises edit">
+                  <source src="edit-no-surprises.mp4" type="video/mp4">
+                </video>
+                <span class="reel__cap"><strong>No Surprises</strong><span>Star Wars</span></span>
+                <span class="reel__play">▶ Watch with sound</span>
+              </a>
+              <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
+                <video muted loop playsinline preload="none" poster="edit-fake-plastic-trees.jpg" aria-label="Preview of my Fake Plastic Trees edit">
+                  <source src="edit-fake-plastic-trees.mp4" type="video/mp4">
+                </video>
+                <span class="reel__cap"><strong>Fake Plastic Trees</strong><span>The Maze Runner</span></span>
+                <span class="reel__play">▶ Watch with sound</span>
+              </a>
+            </div>
+            <p class="card__links"><a class="card__link" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">See all my edits on Google Drive ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ MUSIC ============ -->
+    <section id="music" class="section wrap music">
+      <div class="section__head">
+        <p class="eyebrow">04 · Music</p>
+        <h2>Piano since I was seven</h2>
       </div>
 
-      <article class="card card--wide">
-        <div class="card__body">
-          <p class="card__kicker">Creative · Video</p>
-          <h3>Video Editing</h3>
-          <p>Music-driven edits where I tune speed ramps, transitions, effects, and audio until every cut lands on the beat. Previews are muted; click one to watch the full edit with sound.</p>
-          <p class="tags"><span>Speed ramping</span><span>Effects</span><span>Audio sync</span><span>Color</span></p>
-          <div class="reels">
-            <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
-              <video muted loop playsinline preload="none" poster="edit-guilty-as-sin.jpg" aria-label="Preview of my Guilty as Sin edit">
-                <source src="edit-guilty-as-sin.mp4" type="video/mp4">
-              </video>
-              <span class="reel__cap"><strong>Guilty as Sin</strong><span>Star Wars</span></span>
-              <span class="reel__play">▶ Watch with sound</span>
-            </a>
-            <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
-              <video muted loop playsinline preload="none" poster="edit-no-surprises.jpg" aria-label="Preview of my No Surprises edit">
-                <source src="edit-no-surprises.mp4" type="video/mp4">
-              </video>
-              <span class="reel__cap"><strong>No Surprises</strong><span>Star Wars</span></span>
-              <span class="reel__play">▶ Watch with sound</span>
-            </a>
-            <a class="reel" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">
-              <video muted loop playsinline preload="none" poster="edit-fake-plastic-trees.jpg" aria-label="Preview of my Fake Plastic Trees edit">
-                <source src="edit-fake-plastic-trees.mp4" type="video/mp4">
-              </video>
-              <span class="reel__cap"><strong>Fake Plastic Trees</strong><span>The Maze Runner</span></span>
-              <span class="reel__play">▶ Watch with sound</span>
-            </a>
+      <div class="music__grid">
+        <div class="music__story">
+          <p class="music__lead">
+            Piano is the one thing I've kept doing since I was seven, through every school year and every
+            problem set. It's where I go to think, and it's still the thing I'm most excited to sit down and do.
+          </p>
+          <p>
+            My favorite composer is <strong>Frédéric Chopin</strong>. Almost everything he wrote is for solo piano,
+            and you can hear it: long, singing melodies on top of left-hand patterns that are much trickier than they
+            sound. I love that combination of something expressive sitting on a precise, carefully built structure.
+            Honestly, it's a lot of what I like about circuits, too.
+          </p>
+          <p>
+            That's why I'm minoring in Music alongside EE. Theory classes changed how I listen to the pieces I play,
+            and the minor keeps pulling the two halves of my life together: I study how people hear music in the
+            <a href="#experience">Music Cognition Lab</a>, and I'm building an <a href="#projects" data-goto-filter="audio">audio filter plugin</a>
+            modeled on an RLC circuit.
+          </p>
+
+          <!-- Personalize: swap these for the pieces you love or are learning. -->
+          <div class="chopin">
+            <p class="chopin__title"><span aria-hidden="true">♪</span> A few things about Chopin I love</p>
+            <ul>
+              <li><b>The Nocturnes</b><span>Dreamy, singing night pieces, and the clearest place to hear his melodies.</span></li>
+              <li><b>The 24 Preludes</b><span>One short piece in every major and minor key; some are only a minute long.</span></li>
+              <li><b>The Études</b><span>Technical exercises that are also real concert music.</span></li>
+            </ul>
           </div>
-          <p class="card__links"><a class="card__link" href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">See all my edits on Google Drive ↗</a></p>
+
+          <dl class="music__facts">
+            <div><dt>Started</dt><dd>Age 7</dd></div>
+            <div><dt>Favorite composer</dt><dd>Chopin (1810–1849)</dd></div>
+            <div><dt>Minor</dt><dd>Music, UCSB</dd></div>
+          </dl>
         </div>
-      </article>
+
+        <!-- Interactive piano: Web Audio synth + oscilloscope / spectrum view -->
+        <div class="piano-box">
+          <div class="scope-screen">
+            <div class="scope-screen__top">
+              <span class="scope-screen__note" aria-live="polite">Play a note</span>
+              <div class="scope-screen__modes" role="group" aria-label="Display mode">
+                <button type="button" data-mode="wave" aria-pressed="true">Waveform</button>
+                <button type="button" data-mode="fft" aria-pressed="false">Spectrum</button>
+              </div>
+            </div>
+            <canvas class="scope-screen__canvas" aria-label="Oscilloscope showing the sound of the note you play"></canvas>
+          </div>
+          <div class="piano" role="group" aria-label="Playable piano keyboard"></div>
+          <p class="piano__hint">
+            <span class="hint-hover">Click the keys, or use your keyboard: <kbd>A</kbd>–<kbd>;</kbd> for white keys, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> for black.</span>
+            <span class="hint-touch">Tap the keys to play.</span>
+            Turn your sound on. Switch to <em>Spectrum</em> to see the harmonics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSUMÉ ============ -->
+    <section id="resume" class="section wrap">
+      <div class="section__head">
+        <p class="eyebrow">05 · Résumé</p>
+        <h2>The one-page version</h2>
+      </div>
+      <div class="resume">
+        <a class="resume__preview" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open my résumé as a PDF">
+          <img src="images/resume-preview.jpg" alt="Preview of Jamie Shih's one-page résumé" width="1105" height="1430" loading="lazy">
+          <span class="resume__open">Open PDF ↗</span>
+        </a>
+        <div class="resume__side">
+          <p class="resume__updated">Updated November 2026 · Hardware focus</p>
+          <ul class="resume__hi">
+            <li><b>Cleanroom</b>ECR PECVD operation, vacuum and gas-delivery troubleshooting, Dektak profilometry</li>
+            <li><b>VLSI</b>Cadence Virtuoso, HSPICE, sky130 and ASAP7 layouts with DRC / LVS</li>
+            <li><b>Digital</b>Verilog, FSM design, testbenches, FPGA bring-up</li>
+            <li><b>Research</b>Lab manager (Linux servers, agentic AI) and music cognition research in R</li>
+          </ul>
+          <div class="resume__cta">
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View résumé</a>
+            <a class="btn btn--ghost" href="resume.pdf" download="Jamie_Shih_Resume.pdf">Download PDF</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section wrap">
       <div class="section__head">
-        <p class="eyebrow">04 · Skills</p>
+        <p class="eyebrow">06 · Skills</p>
         <h2>Toolbox</h2>
       </div>
       <div class="skills">
         <div class="skill-group">
           <h3>Languages</h3>
-          <p class="chips"><span>Verilog</span><span>SystemVerilog</span><span>Python</span><span>C++</span><span>Java</span><span>MATLAB</span><span>R</span></p>
+          <p class="chips"><span>Verilog</span><span>Python</span><span>C++</span><span>Java</span><span>MATLAB</span><span>R</span><span>HTML/CSS</span></p>
         </div>
         <div class="skill-group">
           <h3>EDA &amp; design tools</h3>
-          <p class="chips"><span>LTspice</span><span>KiCad</span><span>AutoCAD</span><span>FPGA toolchains</span><span>Arduino</span><span>Git / GitHub</span></p>
+          <p class="chips"><span>Cadence Virtuoso</span><span>HSPICE</span><span>LTspice</span><span>KiCad</span><span>AutoCAD</span><span>FPGA toolchains</span><span>Linux</span><span>Git / GitHub</span></p>
         </div>
         <div class="skill-group">
           <h3>Lab &amp; fab</h3>
-          <p class="chips"><span>Cleanroom protocol</span><span>Vacuum systems</span><span>Thin-film deposition</span><span>Leak testing</span><span>Tool calibration</span><span>Soldering</span><span>PCB assembly</span></p>
+          <p class="chips"><span>ECR PECVD</span><span>Dektak profilometry</span><span>Vacuum systems</span><span>Leak testing</span><span>Cleanroom protocol</span><span>Soldering</span><span>PCB assembly</span></p>
         </div>
       </div>
     </section>
@@ -316,7 +506,7 @@
       <div class="two-col">
         <div>
           <div class="section__head">
-            <p class="eyebrow">05 · Education</p>
+            <p class="eyebrow">07 · Education</p>
             <h2>UC Santa Barbara</h2>
           </div>
           <div class="edu">
@@ -324,20 +514,19 @@
             <p class="edu__when">Sep 2024 – Jun 2028 (expected)</p>
             <!-- Add your GPA here if ≥ 3.3, e.g. <p class="edu__when">GPA 3.x</p> -->
             <p class="edu__label">Relevant coursework</p>
-            <!-- Edit this list to match the courses you've finished -->
-            <p class="chips chips--quiet"><span>Digital Design</span><span>Circuits</span><span>Signals &amp; Systems</span><span>Programming</span></p>
+            <p class="chips chips--quiet"><span>VLSI Design (ECE 122A)</span><span>Digital Design (ECE 152A)</span><span>Digital Communication (ECE 146A)</span><span>Signals &amp; Systems (ECE 130A/B)</span><span>Probability &amp; Statistics (ECE 139)</span><span>Circuits, Devices &amp; Systems (ECE 10C)</span><span>Music Theory (MUS 11)</span></p>
           </div>
         </div>
         <div>
           <div class="section__head">
-            <p class="eyebrow">06 · Leadership</p>
+            <p class="eyebrow">08 · Leadership</p>
             <h2>Community</h2>
           </div>
           <ul class="lead">
-            <li><strong>Resident Assistant</strong><span>Community-building and support for a residence hall of 600+ students.</span></li>
-            <li><strong>STEM Tutor &amp; Robotics Camp Instructor</strong><span>Taught Python, C++, and Arduino to young students.</span></li>
-            <li><strong>IEEE UCSB</strong><span>Member; PCB design and hardware build projects.</span></li>
-            <li><strong>Girls Who Code</strong><span>Volunteer mentor for girls learning to code.</span></li>
+            <li><strong>Resident Assistant, Women in STEM community</strong><span>Supporting women in science and engineering in a 600+ resident hall; connecting residents with advisors and peer mentors.</span></li>
+            <li><strong>STEM Tutor &amp; Robotics Camp Instructor</strong><span>Tutored calculus and STEM; taught Python, C++, and Arduino at a robotics camp.</span></li>
+            <li><strong>IEEE UCSB</strong><span>Member; PCB builds and hands-on hardware workshops.</span></li>
+            <li><strong>Girls Who Code</strong><span>Publicity and tutoring volunteer; teaching K–8 students Python and Java.</span></li>
           </ul>
         </div>
       </div>
@@ -346,34 +535,35 @@
     <!-- ============ BEYOND ============ -->
     <section class="section wrap">
       <div class="section__head">
-        <p class="eyebrow">07 · Beyond the lab</p>
+        <p class="eyebrow">09 · Beyond the lab</p>
         <h2>A few more things about me</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>Why a Music minor?</summary>
-          <p>Music and signal processing are closer than they look. Audio is where I first got curious about filters and frequency response, and my work in the Music Cognition Lab keeps me thinking about how people actually hear signals.</p>
-        </details>
-        <details>
           <summary>What do you do for fun?</summary>
-          <p>Video editing is my most consistent hobby: tweaking velocity, effects, and audio until a clip feels right (<a href="https://drive.google.com/drive/folders/1jq04JlApje48uS0ROZpuoHfHJ_nG6YZg?usp=sharing" target="_blank" rel="noopener">see some of my edits</a>). I also program and run the <a href="https://www.facebook.com/p/Lights-on-Greenmoor-100088419817607/" target="_blank" rel="noopener">Lights on Greenmoor</a> light show. I'm also a big Star Wars fan, and I like channeling that into the things I design and build.</p>
+          <p>Piano first, always (<a href="#music">try the keyboard above</a>). Video editing is my other constant: tweaking velocity, effects, and audio until a clip feels right. I also helped program and run the <a href="https://www.facebook.com/p/Lights-on-Greenmoor-100088419817607/" target="_blank" rel="noopener">Lights on Greenmoor</a> show, and I'm a big Star Wars fan.</p>
         </details>
         <details>
           <summary>What are you looking for next?</summary>
-          <p>Summer 2027 internships in digital design, verification, signal processing, semiconductor process/equipment, or test engineering. I'm also open to part-time roles in the Santa Barbara / Goleta area during the school year.</p>
+          <p>Summer 2027 internships across hardware: digital or analog IC design and verification, semiconductor process, RF and wireless systems, signal processing, quantum hardware, or audio and music technology. I'm also open to part-time roles in the Santa Barbara / Goleta area during the school year.</p>
+        </details>
+        <details>
+          <summary>Why does the hero have an oscilloscope?</summary>
+          <p>Because I spend a lot of time staring at one. Move your cursor across the top of the page: left–right changes the frequency, up–down changes the amplitude.</p>
         </details>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section wrap contact">
-      <p class="eyebrow">08 · Contact</p>
-      <h2>Let's talk hardware.</h2>
-      <p class="section__sub">I'm always happy to chat about internships, research, or circuits in general.</p>
+      <p class="eyebrow">10 · Contact</p>
+      <h2>Let's talk hardware (or Chopin).</h2>
+      <p class="section__sub">I'm always happy to chat about internships, research, circuits, or what you've been listening to.</p>
       <div class="contact__links">
         <a class="btn" href="mailto:jamieshih@ucsb.edu">jamieshih@ucsb.edu</a>
         <a class="btn btn--ghost" href="https://www.linkedin.com/in/jamie-shih-13960020b" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn--ghost" href="https://github.com/jamiedshih" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </div>
     </section>
   </main>
@@ -383,46 +573,13 @@
     <p><a href="#top">Back to top ↑</a></p>
   </footer>
 
-  <script>
-    // Mobile menu
-    const toggle = document.querySelector('.nav__toggle');
-    const links = document.getElementById('nav-links');
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      links.classList.remove('open'); toggle.setAttribute('aria-expanded', false);
-    }));
+  <!-- Photo lightbox -->
+  <dialog class="lightbox" aria-label="Enlarged photo">
+    <form method="dialog"><button class="lightbox__close" aria-label="Close">✕</button></form>
+    <img alt="">
+    <p class="lightbox__cap"></p>
+  </dialog>
 
-    // Theme toggle
-    document.querySelector('.theme-toggle').addEventListener('click', () => {
-      const root = document.documentElement;
-      const isDark = root.dataset.theme ? root.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = isDark ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    });
-
-    // Reveal on scroll
-    const io = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.section, .card, .job').forEach(el => {
-      if (io) { el.classList.add('reveal'); io.observe(el); }
-    });
-
-    // Play video previews only while they're on screen (and not for reduced-motion users)
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && 'IntersectionObserver' in window) {
-      const vio = new IntersectionObserver(entries => entries.forEach(e => {
-        const v = e.target;
-        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else { v.pause(); }
-      }), { threshold: 0.35 });
-      document.querySelectorAll('.reel video').forEach(v => vio.observe(v));
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
